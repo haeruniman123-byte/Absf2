@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Untuk Ajeng Bella Septi Fauzi</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        body {
+
+            background-color: #fff0f3;
+
+            font-family: 'Quicksand', sans-serif;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            text-align: center;
+
+        }
+
+
+        .card {
+
+            background: white;
+
+            padding: 40px 25px;
+
+            border-radius: 30px;
+
+            box-shadow: 0 10px 30px rgba(255, 75, 145, 0.2);
+
+            max-width: 400px;
+
+            width: 90%;
+
+            z-index: 2;
+
+            border: 2px solid #ffb3c1;
+
+        }
+
+
+
+        h1 {
+
+            font-family: 'Pacifico', cursive;
+
+            color: #ff4d6d;
+
+            font-size: 24px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        p {
+
+            color: #594157;
+
+            font-size: 16px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+        }
+
+
+
+        .gif-container img {
+
+            width: 150px;
+
+            border-radius: 20px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .btn-wrapper {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            position: relative;
+
+            height: 50px;
+
+        }
+
+
+
+        button {
+
+            padding: 12px 25px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        #btnYa {
+
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+
+            color: white;
+
+        }
+
+
+
+        #btnGa {
+
+            background-color: #e0e0e0;
+
+            color: #555;
+
+            position: absolute;
+
+            right: 20px;
+
+        }
+
+
+
+        /* Animasi Hati */
+
+        .heart {
+
+            position: fixed;
+
+            top: -10px;
+
+            font-size: 20px;
+
+            color: #ff4d6d;
+
+            user-select: none;
+
+            pointer-events: none;
+
+            animation: fall linear forwards;
+
+        }
+
+
+
+        @keyframes fall {
+
+            to {
+
+                transform: translateY(110vh) rotate(360deg);
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+
+    <audio id="bgMusic" loop>
+
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+
+    </audio>
+
+
+
+    <div class="card" id="mainCard">
+
+        <div class="gif-container">
+
+            <img id="mainGif" src="https://media.tenor.com/9vB21XWp3mAAAAAi/bubu-dudu-bubu.gif" alt="Cute Bunny">
+
+        </div>
+
+        <h1 id="judul">Halo, Ajeng Bella Septi Fauzi</h1>
+
+        <p id="pesan">Aku punya pertanyaan penting buat kamu... <br><strong>"With you, everything feels like home. I don’t just want today or tomorrow — I want a lifetime. Will you be my fiancée?”</strong></p>
+
+        
+
+        <div class="btn-wrapper">
+
+            <button id="btnYa" onclick="terima()">Mau!</button>
+
+            <button id="btnGa" onmouseover="lari()" onclick="lari()">Enggak</button>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        const btnGa = document.getElementById('btnGa');
+
+        const card = document.getElementById('mainCard');
+
+        const music = document.getElementById('bgMusic');
+
+
+
+        // Memulai musik saat user menyentuh layar
+
+        document.body.addEventListener('click', () => {
+
+            music.play();
+
+        }, { once: true });
+
+
+
+        function lari() {
+
+            // Membuat tombol "Enggak" melompat ke posisi acak
+
+            const x = Math.random() * (window.innerWidth - btnGa.clientWidth);
+
+            const y = Math.random() * (window.innerHeight - btnGa.clientHeight);
+
+            
+
+            btnGa.style.position = 'fixed';
+
+            btnGa.style.left = x + 'px';
+
+            btnGa.style.top = y + 'px';
+
+        }
+
+
+
+        function terima() {
+
+            // Mengubah isi card saat tombol Mau diklik
+
+            card.innerHTML = `
+
+                <div class="gif-container">
+
+                    <img src="https://media.tenor.com/gU_669SjA98AAAAi/cute-bubu-dudu-panda-bear-couple-kiss-love-hearts.gif" alt="Love">
+
+                </div>
+
+                <h1>Yeeay! I Love You! ❤️</h1>
+
+                <p>Makasih ya, Ajeng Bella Septi Fauzi. Nanti Aku Dateng Kerumah Tanggal 04 - 04 - 2026 <br> Catat Tanggalnya yaa!</p>
+
+                <p style="font-size: 13px; color: #ff4d6d;">(Screenshot ini dan kirim ke aku ya! ✨)</p>
+
+            `;
+
+            
+
+            // Memulai hujan hati
+
+            setInterval(createHeart, 300);
+
+        }
+
+
+
+        function createHeart() {
+
+            const heart = document.createElement('div');
+
+            heart.classList.add('heart');
+
+            heart.innerHTML = '❤️';
+
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+            heart.style.opacity = Math.random();
+
+            document.body.appendChild(heart);
+
+
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 5000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
